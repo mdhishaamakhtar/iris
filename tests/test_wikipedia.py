@@ -285,6 +285,20 @@ def test_does_not_retry_client_errors(settings):
     assert len(session.requests) == 1, "a 400 will never become a 200"
 
 
+def test_a_page_that_fails_unexpectedly_is_not_cached_as_having_no_links(
+    settings, store
+):
+    session = FakeSession(
+        ValueError("unreadable response"),
+        FakeResponse(links_payload("Python", ["Programming"])),
+    )
+    client = build(settings, session, cache=store)
+
+    # The search carries on without the page, and the next one asks again.
+    assert client.links(["Python"]) == {"Python": []}
+    assert client.links(["Python"]) == {"Python": ["Programming"]}
+
+
 # --- Page status ----------------------------------------------------------
 
 

@@ -364,15 +364,19 @@ class WikipediaClient:
                         "wikipedia_page_failed",
                         extra={"page": title, "error": str(exc)},
                     )
+                    # A failed fetch says nothing about the page's links, so it
+                    # is not cached: this search carries on without the page
+                    # and the next one asks again.
                     found = []
+                else:
+                    if self.cache:
+                        self.cache.set(
+                            f"{query.cache_prefix}:{title}",
+                            found,
+                            ttl=self._links_ttl(found),
+                        )
 
                 results[title] = found
-                if self.cache:
-                    self.cache.set(
-                        f"{query.cache_prefix}:{title}",
-                        found,
-                        ttl=self._links_ttl(found),
-                    )
                 if on_page:
                     on_page(title, found)
 
