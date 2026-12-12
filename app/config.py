@@ -109,7 +109,6 @@ class Settings:
     task_time_limit: int = 600
 
     log_level: str = "INFO"
-    log_dir: str = "logs"
 
     @property
     def debug(self) -> bool:

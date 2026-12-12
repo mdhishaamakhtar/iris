@@ -1,12 +1,14 @@
-"""Structured JSON logging for both the web process and Celery workers."""
+"""Structured JSON logging for both the web process and Celery workers.
+
+Everything goes to the stream: the platform collects stdout, and a file inside
+the container would be lost on every deploy.
+"""
 
 from __future__ import annotations
 
 import json
 import logging
-import os
 from datetime import UTC, datetime
-from logging.handlers import RotatingFileHandler
 from typing import TYPE_CHECKING
 
 from flask import g, has_request_context, request
@@ -85,19 +87,6 @@ def configure_logging(app: Flask, settings: Settings) -> None:
     # aren't printed twice in two different formats.
     app.logger.handlers.clear()
     app.logger.setLevel(level)
-
-    if not settings.debug and not settings.testing:
-        os.makedirs(settings.log_dir, exist_ok=True)
-        root.addHandler(
-            json_handler(
-                RotatingFileHandler(
-                    os.path.join(settings.log_dir, "iris.log"),
-                    maxBytes=10 * 1024 * 1024,
-                    backupCount=10,
-                ),
-                logging.INFO,
-            )
-        )
 
     for noisy in ("urllib3", "requests"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
