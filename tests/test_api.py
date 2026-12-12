@@ -7,6 +7,7 @@ as the guard against silently changing the shape it depends on.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import replace
 from unittest.mock import patch
 
@@ -415,6 +416,17 @@ def test_serves_the_ui_at_the_root(client):
 
     assert response.status_code == 200
     assert b"<html" in response.data.lower()
+
+
+def test_scripts_from_a_cdn_are_pinned_by_hash(client):
+    # Without an integrity hash the page runs whatever the CDN serves.
+    page = client.get("/").get_data(as_text=True)
+    external = re.findall(r'<script\b[^>]*\bsrc="https?://[^>]*>', page)
+
+    assert external, "expected the page to load D3 from a CDN"
+    for tag in external:
+        assert 'integrity="sha384-' in tag, tag
+        assert 'crossorigin="anonymous"' in tag, tag
 
 
 def test_unknown_pages_are_a_real_404_page(client):
