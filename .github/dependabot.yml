@@ -1,0 +1,23 @@
+# Monthly, one pull request per ecosystem, so updates arrive as a batch
+# that CI checks rather than as a stream of single bumps.
+#
+# The Dockerfile is left out on purpose: its base image follows
+# .python-version, and its uv pin must match the one in workflows/ci.yml,
+# which Dependabot cannot update. Move those by hand, together.
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      python:
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]

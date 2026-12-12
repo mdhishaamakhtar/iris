@@ -146,6 +146,10 @@ CI runs the same checks on every push and pull request, requires 95% test
 coverage, and builds the Docker image. Tests run against `fakeredis` with only
 Wikipedia stubbed, so the search, the Redis store and the HTTP API run for real.
 
+Dependabot opens one pull request a month for the Python packages in `uv.lock`
+and one for the GitHub Actions. The Python version and the uv pin (in the
+`Dockerfile` and `.github/workflows/ci.yml`) are moved by hand, together.
+
 ## Contributors
 
 - **Md Hishaam Akhtar** — [GitHub](https://github.com/mdhishaamakhtar) · [LinkedIn](https://www.linkedin.com/in/md-hishaam-akhtar-812a3019a/)
