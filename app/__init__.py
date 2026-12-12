@@ -81,7 +81,7 @@ def create_app(settings: Settings | None = None) -> Flask:
     # Railway terminates TLS in front of Gunicorn. Trusting one proxy hop is
     # what makes request.remote_addr the client (for rate limits) and
     # request.url_root https (for absolute share-preview URLs).
-    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)  # type: ignore[method-assign]
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     app.config.update(
         SECRET_KEY=settings.secret_key,
         DEBUG=settings.debug,

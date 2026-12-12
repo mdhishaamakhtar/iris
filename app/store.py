@@ -37,10 +37,10 @@ class RedisStore:
 
     def get(self, key: str) -> Any | None:
         raw = self._redis.get(key)
-        return json.loads(raw) if raw is not None else None  # type: ignore[arg-type]
+        return json.loads(raw) if raw is not None else None
 
     def set(self, key: str, value: Any, ttl: int | None = None) -> None:
-        self._redis.setex(key, ttl or self.default_ttl, json.dumps(value))
+        self._redis.set(key, json.dumps(value), ex=ttl or self.default_ttl)
 
     def delete(self, *keys: str) -> None:
         if keys:
@@ -51,7 +51,7 @@ class RedisStore:
 
     def increment(self, key: str, ttl: int) -> int:
         """Add one to a counter, starting its expiry when it is created."""
-        count = int(self._redis.incr(key))  # type: ignore[arg-type]
+        count = int(self._redis.incr(key))
         if count == 1:
             self._redis.expire(key, ttl)
         return count
@@ -66,16 +66,16 @@ class RedisStore:
         """Membership for each value, in order, in a single round-trip."""
         if not values:
             return []
-        return [bool(hit) for hit in self._redis.smismember(key, values)]  # type: ignore[union-attr]
+        return [bool(hit) for hit in self._redis.smismember(key, values)]
 
     # --- Hashes -----------------------------------------------------------
 
     def hash_set(self, key: str, mapping: dict[str, str]) -> None:
         if mapping:
-            self._redis.hset(key, mapping=mapping)
+            self._redis.hset(key, mapping=mapping)  # ty: ignore[no-matching-overload]
 
     def hash_get(self, key: str, field: str) -> str | None:
-        return self._redis.hget(key, field)  # type: ignore[return-value]
+        return self._redis.hget(key, field)  # ty: ignore[invalid-explicit-return]
 
     # --- FIFO queues ------------------------------------------------------
 
@@ -87,7 +87,7 @@ class RedisStore:
         if count <= 0:
             return []
         raw = self._redis.lpop(key, count) or []
-        return [json.loads(item) for item in raw]  # type: ignore[union-attr]
+        return [json.loads(item) for item in raw]  # ty: ignore[invalid-argument-type]
 
     def queue_length(self, key: str) -> int:
-        return int(self._redis.llen(key))  # type: ignore[arg-type]
+        return int(self._redis.llen(key))

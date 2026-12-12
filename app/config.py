@@ -133,7 +133,7 @@ class Settings:
             cast = _CASTS.get(type(field.default), str)
             values[field.name] = cast(raw)
 
-        settings = cls(**values)  # type: ignore[arg-type]
+        settings = cls(**values)  # ty: ignore[invalid-argument-type]
         settings.validate()
         return settings
 
@@ -155,4 +155,4 @@ class Settings:
 
 def _resolve_env() -> Env:
     name = os.environ.get("FLASK_ENV", "development")
-    return name if name in _ENV_DEFAULTS else "development"  # type: ignore[return-value]
+    return name if name in _ENV_DEFAULTS else "development"

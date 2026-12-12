@@ -62,7 +62,7 @@ def run_once(settings: Settings, start: str, end: str) -> dict[str, Any]:
     session = CountingSession()
     # A real requests.Session does not match the narrow HttpSession protocol's
     # signature, which exists to type the test fakes.
-    wikipedia = WikipediaClient(settings, cache=store, session=session)  # type: ignore[arg-type]
+    wikipedia = WikipediaClient(settings, cache=store, session=session)  # ty: ignore[invalid-argument-type]
 
     began = time.monotonic()
     try:
