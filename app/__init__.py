@@ -47,7 +47,7 @@ SWAGGER_TEMPLATE = {
     "tags": [
         {"name": "Pathfinding", "description": "Find paths between Wikipedia pages"},
         {"name": "Tasks", "description": "Inspect and cancel background searches"},
-        {"name": "System", "description": "Health and administration"},
+        {"name": "System", "description": "Health check"},
     ],
 }
 
