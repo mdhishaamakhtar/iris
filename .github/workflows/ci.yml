@@ -18,7 +18,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           # Same uv as the Dockerfile, so CI resolves what production builds
-          version: "0.10.11"
+          version: "0.13.13"
           enable-cache: true
 
       - name: Install

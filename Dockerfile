@@ -1,7 +1,7 @@
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 # Pinned so a uv release can never change a build that the repo did not
-COPY --from=ghcr.io/astral-sh/uv:0.10.11 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /uvx /bin/
 
 WORKDIR /app
 
